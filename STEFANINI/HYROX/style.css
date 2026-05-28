@@ -1,0 +1,609 @@
+*
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+:root {
+    --primary-color: #FF5733;
+    --color-dark: #1a1a1a;
+    --color-light: #f4f4f4;
+}
+
+body {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--color-light);
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/*HEADER E NAVEGAÇÃO*/ 
+header {
+    background-color: rgba(26, 26, 26, 0.95);/*QUASE PRETO COM LEVCE TRANSPARÊNCIA*/
+    padding: 1rem 0;
+    position: sticky; /* FICA FIXO NO TOPO AO ROLAR*/
+    top: 0;
+    z-index: 1000;
+}
+
+header.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    padding: 0.5rem 1rem;
+    transition: color 0.3s;
+    font-weight: 500;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+#menu-toggle {
+    display: none; /* Escondido por padrão */
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--color-light);
+    cursor: pointer;
+}
+
+/* --------------------------- */
+/* SEÇÃO DE HERO */
+/* --------------------------- */
+#hero {
+    /* Define uma imagem de fundo impactante (substitua pelo seu link de imagem)*/
+    background: url('../img/imagem-hyrox.jpg') no-repeat center center/cover;
+    height: 90vh; /* Ocupa toda a altura da tela */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /* Efeito de sobreposição para o texto se destacar */
+    isolation: isolate;
+}
+
+/* Camada escura sobre a imagem */
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Escurece 60% */
+    z-index: -1;
+}
+
+.hero content {
+    max-width: 800px;
+    padding: 20px;
+}
+
+#hero h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--color-light);
+    text-transform: uppercase;
+}
+
+#hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #ccc;
+}
+
+.cta-button {
+    display: inline-block;
+    background: var(--primary-color);
+    color: var(--color-dark);
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.cta-button:hover {
+    background: #ff7858; /*Um pouco mais claro no hover*/
+    transform: translateY(-3px); /*Efeito de elevação*/
+}
+
+
+/* --------------------------- */
+/* GERAL */
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    color: var(--color-primary);
+    text-transform: uppercase;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    text-align: center;
+    color: #aaa;
+}
+
+/*--------------------------- */
+/* SEÇÃO SOBRE HYROX */
+#sobre {
+    background-color: var(--color-dark);
+    padding: 60px 0;
+}
+
+#sobre .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap; /* Permite que os itens quebrem linha em telas menores */
+}
+
+.sobre-content {
+    flex: 1;
+    min-width: 300px; /* Garante que o conteúdo não fique muito pequeno em telas menores */
+}
+
+#sobre .sobre-content p {
+    text-align: justify;     /* Justifica o texto das laterais */
+    text-justify: inter-word;   /* Melhora o espaçamento entre as palavras (opcional) */
+    margin-bottom: 20px;   /* Espaçamento entre os parágrafos */
+    line-height: 1.6;          /* Melhora a leitura deixando o texto menos "espremido" */
+    font-size: 1.1rem;         /* Tamanho de fonte padrão para o texto */
+}
+
+#sobre .sobre-content h2 {
+    text-align: center;
+    font-size:2.2rem;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    border-left: 6px solid var(--primary-color);
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.sobre-image-container {
+    flex: 1;
+    min-width: 300px; /* Garante que a imagem não fique muito pequena em telas menores */
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.responsive-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s;
+    object-fit: cover;
+}
+
+/* Efeito criativo: zoom sutil na imagem no hover */
+.sobre-image-container:hover .responsive-img {
+    transform: scale(1.05);
+}
+
+.sobre.content h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    border-left: 5px solid var(--primary-color);
+    padding-left: 15px;
+}
+.cta-button.secundary {
+    background: transparent;
+    color: var(--color-light);
+    border: 2px solid var(--color-light);
+    margin-top: 1.5rem;
+}
+
+.cta-button.secundary:hover {
+    background: var(--primary-color);
+    color: var(--color-dark);
+    border: none;
+}
+
+/* --------------------------- */
+/* AS 8 ESTAÇÕES */
+
+#exercicios h3 {
+    text-align: center;   /* Coloca o texto exatamente no meio */
+    font-size: 3rem;       /* Aumenta consideravelmente o tamanho das letras */
+    font-weight: 800;      /* Deixa a fonte bem "grossa" e impactante */
+    text-transform: uppercase;    /* Deixa tudo em maiúsculo, estilo HYROX */
+    color: var(--primary-color);  /* Usa a cor primária definida nas variáveis */
+    margin-bottom: 10px;  /* Espaço abaixo do título */
+    letter-spacing: 2px;    /* Espaçamento entre as letras para um efeito mais dramático */
+    width: 100%;          /* Garante que o título ocupe toda a largura disponível */
+}
+
+#exercicios .subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #aaa;
+    margin-bottom: 50px;    /* Espaço maior antes de começarem os quadros/cards */
+}
+
+
+#estacoes {
+    background-color: var(--color-dark);
+    padding: 40px 0;
+}
+
+.estacoes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    padding: 0 20px;
+}
+
+.estacao-card {
+    background-color: #222;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-top: 5px solid var(--primary-color);
+    transition: transform 0.3s, box-shadow 0.3s ease;
+}
+
+.estacao-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 25px rgba(255, 87, 51, 0.3);
+}
+.card-icon {
+    position: relative;
+    font-size: 1.2rem;
+}
+
+.card-icon .emoji {
+    font-size: 3rem;
+    display: block; 
+    line-height: 80px;
+}
+
+.card-icon .number {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--primary-color); 
+    color: var(--color-dark);
+    width: 25px;
+    height: 25px;
+    line-height: 30px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: auto;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.estacao-card h4 {
+    order: 2;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    margin-top: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 1.4rem;
+}
+
+.card-icon img {
+    width: 100%;
+    height: 65%;
+    object-fit: cover;
+    border: 7px solid var(--primary-color);
+    margin-top: 15px;
+}
+
+
+/*------------EVENTOS--------------*/
+#eventos {
+    background-color: var(--color-dark);
+    padding: 80px 0;
+    position: relative;
+}
+
+.eventos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    max-width: 950px;
+    margin:  0 auto;
+}
+
+.evento-item {
+    background: #222;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid var(--primary-color);
+    transition: transform 0.3s;
+}
+
+.evento-item:hover {
+    transform: scale(1.02);
+    background: #2a2a2a;
+}
+
+/*------------Quadrado da Data-------------*/
+.evento-data {
+    background: var(--primary-color);
+    color: var(--color-dark);
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-align: center;
+    min-width: 80px;
+    font-weight: bold;
+    margin-right: 20px;    
+}
+
+.evento-data .dia {
+    display: block;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.evento-data .mes {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+/* Informações do Local */
+.evento-info {
+    flex-grow: 1; /*Faz parte para ocupar o espaço central*/
+}
+
+.evento-info h4 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.evento-info p {
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+/*------------ STATUS E BOTÃO --------------*/
+.evento-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.badge {
+    font-size: 0.7rem;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.badge.open {background: #28a745;color: white;}
+
+.btn-event {
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--color-dark);
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition:  0.3s;
+}
+
+.btn-event:hover {
+    background: var(--primary-color);
+    color: var(--color-dark);
+}
+
+.btn-event:disabled {
+    border-color: #555;
+    color: #555;
+    cursor: not-allowed;
+}
+
+/*Responsividade para o celular*/
+@media (max-width: 600px) {
+    .evento-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    .evento-data {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    .evento-status {
+        align-items: center;
+        margin-top: 15px;
+    }
+}
+
+#contato {
+    background-color: #1a1a1a;
+    padding: 80px 0;
+}
+
+.contato-wrapper {
+    display: flex;
+    gap: 50px;
+    margin-top: 40px;
+}
+
+/*Coluna de informações*/
+.contato-info {
+    flex: 1;
+    background: #222;
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.contaot-info h4 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+    text-transform: uppercase;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.info-item .emoji {
+    font-size: 1.2rem;
+}
+
+.info-item p {
+    color: #ccc;
+}
+
+.redes-sociais {
+    margin-top: 40px;
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    font-size: 1.5rem;
+    color: var(--color-light);
+    border: 1px solid var(--color-light);
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.social-icon:hover {
+    background: var(--primary-color);
+    color: var(--color-dark);
+}
+
+/*Formulário*/
+.contato-form {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #eee;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background: #222;
+    border: 1px solid #444;
+    padding: 10px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.contaot-form .cta-button {
+    width: 100%;
+    cursor: pointer;
+    border: none;
+    margin-top: 10px;
+}
+
+/*Responsividade para contato*/
+@media(max-width: 900px) {
+    .contato-wrapper {
+        flex-direction: column;
+    }
+    .contato-info {
+        order: 2; /*Joga as infos para baixo do form no mobile*/
+    }
+}
+
+/* Ajuste para o Menu Mobile */
+@media (max-width : 768px) {
+    #menu-toggle {
+        display: block; /* Mostra o botão do menu no mobile */
+        z-index: 1001;
+    }
+
+    nav ul {
+        display: none; /* Esconde o menu por padrão */
+        flex-direction: column;
+        position: absolute;
+        top: 90px;
+        left: 0;
+        width: 40%;
+        background: rgba(26, 26, 26, 0.95);
+        padding: 20px;
+        text-align: center;
+        border-bottom: 2px solid var(--primary-color);
+    }
+
+    /* Mostra o menu quando ativo */
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+}
